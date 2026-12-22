@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX SPORT - Cửa hàng Thể thao tổng hợp</title>
+<meta name="description" content="APEX SPORT - Cửa hàng thể thao tổng hợp: giày, quần áo tập luyện, dụng cụ và phụ kiện chính hãng. Bảo hành 1 đổi 1, giao hàng toàn quốc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8' fill='%23f4652c'/%3E%3Cpath d='M18.6 5 L8 17.4 H14.2 L12.4 27 L24 13.2 H17.6 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="js/core/tailwind-config.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased">
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10 text-white">
+  <div class="max-w-7xl mx-auto px-4 h-[72px] flex items-center gap-3 lg:gap-5">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2.5 shrink-0" aria-label="APEX SPORT - Trang chủ">
+      <svg width="42" height="42" viewBox="0 0 32 32" aria-hidden="true" style="filter: drop-shadow(0 6px 10px rgba(249,115,22,.55))">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+        </defs>
+        <polygon points="16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8" fill="url(#lg1)"/>
+        <polygon points="16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+        <path d="M18.6 5 L8 17.4 H14.2 L12.4 27 L24 13.2 H17.6 Z" fill="#fff"/>
+      </svg>
+      <span class="leading-none">
+        <span class="block text-xl font-black tracking-tight text-grad">APEX SPORT</span>
+        <span class="block text-[10px] uppercase tracking-[.22em] text-slate-400 mt-1">Bứt phá giới hạn</span>
+      </span>
+    </a>
+
+    <!-- Tìm kiếm thông minh (desktop) -->
+    <div class="relative flex-1 max-w-xl mx-auto hidden md:block" id="searchWrap">
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Tìm giày, vợt, tạ, áo tập..." aria-label="Tìm kiếm sản phẩm"
+             class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-orange-400 focus:bg-white/15 transition">
+      <div id="searchSuggest" class="suggest hidden" role="listbox"></div>
+    </div>
+
+    <!-- Điều hướng -->
+    <nav class="hidden lg:flex items-center gap-1 ml-auto" aria-label="Điều hướng chính">
+      <a href="#home" class="nav-link" data-nav="home"><i class="fa-solid fa-house mr-1.5"></i>Trang chủ</a>
+      <a href="#shop" class="nav-link" data-nav="shop"><i class="fa-solid fa-store mr-1.5"></i>Cửa hàng</a>
+      <a href="#admin" class="nav-link hidden" data-nav="admin" data-need="dashboard.access"><i class="fa-solid fa-user-shield mr-1.5"></i><span data-workspace-label>Quản trị Admin</span></a>
+    </nav>
+
+    <div class="flex items-center gap-2 ml-auto lg:ml-2">
+      <div id="userArea" class="relative"></div>
+      <a href="#cart" id="cartBtn" data-nav="cart" data-need="cart.use" title="Giỏ hàng" class="hidden relative w-11 h-11 grid place-items-center rounded-full bg-white/10 border border-white/15 hover-grad transition" aria-label="Giỏ hàng">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartBadge" class="absolute -top-1.5 -right-1.5 min-w-[1.35rem] h-[1.35rem] px-1 grid place-items-center rounded-full bg-grad text-[11px] font-extrabold border-2 border-slate-900">0</span>
+      </a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 grid place-items-center rounded-full bg-white/10 border border-white/15" aria-label="Mở menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- Tìm kiếm (mobile) -->
+  <div class="md:hidden px-4 pb-3 relative">
+    <i class="fa-solid fa-magnifying-glass absolute left-8 top-[calc(50%-6px)] -translate-y-1/2 text-slate-400"></i>
+    <input id="searchInputM" type="search" autocomplete="off" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm"
+           class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-orange-400">
+    <div id="searchSuggestM" class="suggest hidden mx-4" role="listbox"></div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div id="mobileNav" class="hidden lg:hidden border-t border-white/10 bg-slate-900/95 px-4 py-3 grid gap-1">
+    <a href="#home" class="nav-link" data-nav="home">Trang chủ</a>
+    <a href="#shop" class="nav-link" data-nav="shop">Cửa hàng</a>
+    <a href="#admin" class="nav-link hidden" data-nav="admin" data-need="dashboard.access"><span data-workspace-label>Quản trị Admin</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= MÀN HÌNH: TRANG CHỦ ================= -->
+<section id="view-home" class="view">
+  <!-- HERO DASHBOARD -->
+  <div id="hero" class="relative overflow-hidden bg-hero text-white">
+    <div class="absolute inset-0 grid-pattern"></div>
+    <div class="glow w-[420px] h-[420px] bg-orange-500/40 -top-24 -left-24"></div>
+    <div class="glow w-[380px] h-[380px] bg-red-500/30 top-40 -right-24" style="animation-delay:-5s"></div>
+    <div class="glow w-[300px] h-[300px] bg-amber-400/20 bottom-0 left-1/3" style="animation-delay:-8s"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 pt-7 sm:pt-9 pb-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold text-orange-300">
+          <i class="fa-solid fa-bolt"></i> Mùa giải 2026 · Giảm đến <span id="statDiscount">20</span>%
+        </span>
+        <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.1] tracking-tight">
+          Trang bị chuẩn <span class="text-grad">vận động viên</span>
+        </h1>
+        <p class="mt-2.5 text-slate-300 text-sm sm:text-lg">Bứt phá mọi giới hạn - giày, quần áo, dụng cụ &amp; phụ kiện chính hãng cho mọi bộ môn.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-3">
+          <a href="#shop" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Mua sắm ngay</a>
+          <button data-act="scroll-deals" class="btn-ghost"><i class="fa-solid fa-tags"></i> Xem ưu đãi</button>
+        </div>
+      </div>
+
+      <!-- KHUNG XOAY 3D -->
+      <div class="relative mt-7" id="carouselWrap">
+        <button id="cPrev" class="c-arrow left-0 sm:left-4" aria-label="Sản phẩm trước"><i class="fa-solid fa-chevron-left"></i></button>
+        <div id="cStage" class="c-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Sản phẩm chủ lực - dùng phím mũi tên để xoay"></div>
+        <button id="cNext" class="c-arrow right-0 sm:right-4" aria-label="Sản phẩm kế tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+        <div id="cDots" class="flex justify-center items-center gap-2 mt-5"></div>
+        <p class="text-center text-xs text-slate-400 mt-3"><i class="fa-regular fa-hand-pointer mr-1"></i>Bấm vào sản phẩm để phóng to · Rê chuột để tạm dừng · Nhấn Esc để thu về</p>
+      </div>
+
+      <!-- THỐNG KÊ NHANH -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-grad"><span id="statProducts" data-count="0">0</span></div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Sản phẩm thể thao đang bán</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-grad">1 đổi 1</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Bảo hành trong 30 ngày</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-grad"><span id="statBrands" data-count="0">0</span></div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Thương hiệu đang phân phối</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-grad"><span data-count="34">34</span> tỉnh</div>
+          <div class="text-xs sm:text-sm text-slate-300 mt-1">Giao hàng toàn quốc</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DANH MỤC NHANH -->
+  <div class="max-w-7xl mx-auto px-4 py-12 reveal">
+    <div class="flex items-end justify-between flex-wrap gap-2 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Mua sắm theo <span class="text-grad">danh mục</span></h2>
+        <p class="text-slate-500 mt-1">Chọn nhóm sản phẩm phù hợp với bộ môn của bạn</p>
+      </div>
+    </div>
+    <div id="homeCats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </div>
+
+  <!-- SẢN PHẨM NỔI BẬT -->
+  <div id="deals" class="max-w-7xl mx-auto px-4 pb-12 reveal">
+    <div class="flex items-end justify-between flex-wrap gap-2 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Sản phẩm <span class="text-grad">bán chạy</span></h2>
+        <p class="text-slate-500 mt-1">Những lựa chọn được khách hàng mua nhiều nhất</p>
+      </div>
+      <a href="#shop" class="font-semibold text-orange-600 hover:text-orange-700">Xem tất cả <i class="fa-solid fa-arrow-right ml-1"></i></a>
+    </div>
+    <div id="homeGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+  </div>
+
+  <!-- MÃ GIẢM GIÁ (Tự động tải từ Kho Voucher công khai chưa sử dụng của tài khoản) -->
+  <div class="max-w-7xl mx-auto px-4 pb-12 reveal">
+    <div class="relative overflow-hidden rounded-3xl bg-hero text-white p-6 sm:p-10">
+      <div class="glow w-72 h-72 bg-orange-500/40 -right-10 -top-16"></div>
+      <div class="relative space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black">Mã ưu đãi <span class="text-grad">dành cho bạn</span></h3>
+            <p class="text-slate-300 mt-1.5 text-sm sm:text-base">Tất cả voucher công khai còn hiệu lực cho tài khoản của bạn · Bấm sao chép hoặc áp ngay vào đơn hàng.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-orange-300">
+            <i class="fa-solid fa-ticket" aria-hidden="true"></i>Mỗi tài khoản dùng 1 lần / mã
+          </span>
+        </div>
+        <div id="homeCoupons" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHÍNH SÁCH -->
+  <div class="max-w-7xl mx-auto px-4 pb-14 reveal">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-card flex gap-4 items-center"><span class="w-12 h-12 grid place-items-center rounded-xl bg-orange-100 text-orange-600 text-xl shrink-0"><i class="fa-solid fa-truck-fast"></i></span><div><div class="font-bold">Giao hàng nhanh</div><div class="text-xs text-slate-500">Miễn phí từ 500.000₫</div></div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-card flex gap-4 items-center"><span class="w-12 h-12 grid place-items-center rounded-xl bg-orange-100 text-orange-600 text-xl shrink-0"><i class="fa-solid fa-rotate"></i></span><div><div class="font-bold">Đổi trả 30 ngày</div><div class="text-xs text-slate-500">Bảo hành 1 đổi 1</div></div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-card flex gap-4 items-center"><span class="w-12 h-12 grid place-items-center rounded-xl bg-orange-100 text-orange-600 text-xl shrink-0"><i class="fa-solid fa-shield-halved"></i></span><div><div class="font-bold">Chính hãng 100%</div><div class="text-xs text-slate-500">Cam kết hoàn tiền</div></div></div>
+      <div class="bg-white rounded-2xl p-5 shadow-card flex gap-4 items-center"><span class="w-12 h-12 grid place-items-center rounded-xl bg-orange-100 text-orange-600 text-xl shrink-0"><i class="fa-solid fa-headset"></i></span><div><div class="font-bold">Hỗ trợ 24/7</div><div class="text-xs text-slate-500">Hotline 0336676883</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÀN HÌNH: CỬA HÀNG ================= -->
+<section id="view-shop" class="view hidden">
+  <div class="bg-hero text-white">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <h1 class="text-3xl font-black">Cửa hàng <span class="text-grad">APEX SPORT</span></h1>
+      <p class="text-slate-300 mt-1">Giày, quần áo, dụng cụ và phụ kiện thể thao chính hãng</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div id="shopCats" class="flex gap-2 overflow-x-auto pb-2"></div>
+    <div id="shopSubs" class="flex gap-2 overflow-x-auto pb-2 mt-2"></div>
+
+    <div class="mt-5 grid lg:grid-cols-[260px_1fr] gap-6">
+      <!-- Bộ lọc -->
+      <aside>
+        <button id="filterToggle" class="lg:hidden w-full btn-outline mb-3" aria-expanded="false"><i class="fa-solid fa-sliders"></i> Bộ lọc &amp; sắp xếp</button>
+        <div id="filterPanel" class="hidden lg:block bg-white rounded-2xl shadow-card p-5 space-y-6 lg:sticky lg:top-24">
+          <div>
+            <h3 class="font-bold mb-3"><i class="fa-solid fa-arrow-down-wide-short text-orange-500 mr-2"></i>Sắp xếp</h3>
+            <select id="sortSel" class="inp">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+              <option value="best">Bán chạy nhất</option>
+              <option value="rating">Đánh giá cao nhất</option>
+            </select>
+          </div>
+          <div>
+            <h3 class="font-bold mb-3"><i class="fa-solid fa-tag text-orange-500 mr-2"></i>Mức giá</h3>
+            <div id="priceFilter" class="space-y-2"></div>
+          </div>
+          <div>
+            <h3 class="font-bold mb-3"><i class="fa-solid fa-copyright text-orange-500 mr-2"></i>Thương hiệu</h3>
+            <div id="brandFilter" class="space-y-2"></div>
+          </div>
+          <button id="clearFilters" class="btn-outline w-full"><i class="fa-solid fa-rotate-left"></i> Xóa bộ lọc</button>
+        </div>
+      </aside>
+
+      <!-- Lưới sản phẩm -->
+      <div>
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <p id="shopCount" class="text-slate-600"></p>
+          <div id="searchChip"></div>
+        </div>
+        <div id="shopGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5"></div>
+        <div id="loadMoreWrap" class="text-center mt-8"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÀN HÌNH: GIỎ HÀNG ================= -->
+<section id="view-cart" class="view hidden">
+  <div class="bg-hero text-white">
+    <div id="cartHeroInner" class="max-w-7xl mx-auto px-4 py-8">
+      <h1 class="text-3xl font-black">Giỏ hàng &amp; <span class="text-grad">Thanh toán</span></h1>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div id="cartEmpty" class="hidden text-center bg-white rounded-3xl shadow-card py-16 px-6">
+      <div class="w-24 h-24 mx-auto grid place-items-center rounded-full bg-orange-100 text-orange-500 text-4xl"><i class="fa-solid fa-cart-arrow-down"></i></div>
+      <h2 class="text-2xl font-extrabold mt-5">Giỏ hàng của bạn đang trống</h2>
+      <p class="text-slate-500 mt-2">Hãy chọn những món đồ thể thao yêu thích để bắt đầu nhé!</p>
+      <a href="#shop" class="btn-primary mt-6"><i class="fa-solid fa-store"></i> Tiếp tục mua sắm</a>
+    </div>
+
+    <div id="cartFilled" class="grid lg:grid-cols-[1fr_380px] gap-6 items-start">
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl shadow-card overflow-hidden">
+          <div id="cartItemsHead" class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="font-extrabold text-lg">Sản phẩm đã chọn</h2>
+            <button type="button" data-act="cart-clear" class="text-sm text-slate-500 hover:text-red-600"><i class="fa-regular fa-trash-can mr-1"></i>Xóa tất cả</button>
+          </div>
+          <div id="cartItems"></div>
+        </div>
+
+        <form id="checkoutForm" novalidate class="space-y-6">
+          <div class="bg-white rounded-2xl shadow-card overflow-hidden">
+            <div class="addr-stripe" aria-hidden="true"></div>
+            <div class="p-5 sm:p-6">
+              <div id="checkoutAuth" class="mb-4"></div>
+              <div id="checkoutAddressBox"></div>
+              <div class="mt-4 pt-4 border-t border-slate-100 grid sm:grid-cols-2 gap-x-4 gap-y-2">
+                <div>
+                  <label class="lbl" for="f-email"><i class="fa-regular fa-envelope text-slate-400 mr-1"></i>Email nhận thông báo (không bắt buộc)</label>
+                  <input id="f-email" name="email" type="email" class="inp" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="ban@email.com">
+                  <p class="field-err" data-err="email"></p>
+                </div>
+                <div>
+                  <label class="lbl" for="f-note"><i class="fa-regular fa-comment-dots text-slate-400 mr-1"></i>Lời nhắn cho Shipper</label>
+                  <input id="f-note" name="note" type="text" class="inp" placeholder="VD: Giao giờ hành chính, gọi trước khi giao...">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-card p-5 sm:p-6">
+            <h2 class="font-extrabold text-lg mb-3"><i class="fa-solid fa-credit-card text-orange-500 mr-2"></i>Phương thức thanh toán</h2>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="COD" checked class="accent-orange-500 w-4 h-4">
+                <span class="w-10 h-10 grid place-items-center rounded-xl bg-emerald-100 text-emerald-600"><i class="fa-solid fa-money-bill-wave"></i></span>
+                <span><span class="block font-bold">Thanh toán khi nhận hàng</span><span class="block text-xs text-slate-500">COD - kiểm tra hàng rồi trả tiền</span></span>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="QR" class="accent-orange-500 w-4 h-4">
+                <span class="w-10 h-10 grid place-items-center rounded-xl bg-sky-100 text-sky-600"><i class="fa-solid fa-qrcode"></i></span>
+                <span><span class="block font-bold">Chuyển khoản QR</span><span class="block text-xs text-slate-500">Quét mã bằng app ngân hàng</span></span>
+              </label>
+            </div>
+            <div id="qrPanel" class="hidden mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-5"></div>
+          </div>
+        </form>
+      </div>
+
+      <aside id="cartSummary" class="lg:sticky lg:top-24"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÀN HÌNH: TÀI KHOẢN CỦA TÔI ================= -->
+<section id="view-account" class="view hidden">
+  <div id="accountRoot" class="min-h-[70vh]"></div>
+</section>
+
+<!-- ================= MÀN HÌNH: ADMIN ================= -->
+<section id="view-admin" class="view hidden">
+  <div id="adminRoot" class="min-h-[70vh]"></div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="siteFooter" class="bg-slate-950 text-slate-300 mt-6">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8" fill="url(#lg1)"/>
+          <path d="M18.6 5 L8 17.4 H14.2 L12.4 27 L24 13.2 H17.6 Z" fill="#fff"/>
+        </svg>
+        <span class="text-xl font-black text-grad">APEX SPORT</span>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed text-slate-400">Cửa hàng thể thao tổng hợp - đồng hành cùng bạn trên mọi hành trình rèn luyện sức khỏe và chinh phục giới hạn bản thân.</p>
+      <div class="flex gap-3 mt-5 text-lg">
+        <a href="https://www.facebook.com/share/18ZW3JuUQ6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover-grad transition"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/baobao19805?igsh=Y3JrdGY0b2tuc2k0&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover-grad transition"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@beoobeo5?_r=1&amp;_t=ZS-96MYFQarJuX" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover-grad transition"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://youtube.com/@baohaha2k5?si=JZTAMD271Dj10_KO" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover-grad transition"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-bold text-white mb-4">Danh mục</h4>
+      <ul id="footerCats" class="space-y-2 text-sm">
+        <li><button data-act="goto-cat" data-cat="giay" class="hover:text-orange-400">Giày thể thao</button></li>
+        <li><button data-act="goto-cat" data-cat="quanao" class="hover:text-orange-400">Quần áo tập luyện</button></li>
+        <li><button data-act="goto-cat" data-cat="dungcu" class="hover:text-orange-400">Dụng cụ thể thao</button></li>
+        <li><button data-act="goto-cat" data-cat="phukien" class="hover:text-orange-400">Phụ kiện</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white mb-4">Chính sách</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Đổi trả trong 30 ngày</li>
+        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Bảo hành 1 đổi 1 lỗi nhà sản xuất</li>
+        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Miễn phí vận chuyển từ 500.000₫</li>
+        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Thanh toán COD hoặc chuyển khoản</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white mb-4">Liên hệ</h4>
+      <ul class="space-y-3 text-sm text-slate-400">
+        <li><i class="fa-solid fa-location-dot text-orange-500 w-5"></i>Thôn 3,Quảng Khê,Quảng Xương,Thanh Hóa</li>
+        <li><i class="fa-solid fa-phone text-orange-500 w-5"></i>Hotline: 0336676883</li>
+        <li><i class="fa-solid fa-envelope text-orange-500 w-5"></i>nguyenhuugiabao1908@gmail.com</li>
+        <li><i class="fa-regular fa-clock text-orange-500 w-5"></i>8:00 - 21:30 mỗi ngày</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+    © 2026 APEX SPORT - Đồ án chuyên ngành: Xây dựng Website kinh doanh Cửa hàng Thể thao tổng hợp.
+  </div>
+</footer>
+
+<!-- ================= MODALS ================= -->
+<div id="modal-product" class="modal" role="dialog" aria-modal="true" aria-label="Chi tiết sản phẩm">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-4xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-confirm" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-desc" style="z-index:150">
+  <div class="modal-backdrop" data-act="confirm-no"></div>
+  <div class="modal-panel max-w-md"><div class="modal-content"></div></div>
+</div>
+<div id="modal-success" class="modal" role="dialog" aria-modal="true" aria-label="Đặt hàng thành công">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-lg"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-prodform" class="modal" role="dialog" aria-modal="true" aria-label="Biểu mẫu sản phẩm">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-2xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-order" class="modal" role="dialog" aria-modal="true" aria-label="Chi tiết đơn hàng">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-2xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-address-book" class="modal" role="dialog" aria-modal="true" aria-label="Địa chỉ của tôi" style="z-index:110">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-address-form" class="modal" role="dialog" aria-modal="true" aria-label="Biểu mẫu địa chỉ nhận hàng" style="z-index:120">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-2xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-admin-pw" class="modal" role="dialog" aria-modal="true" aria-label="Đổi mật khẩu tài khoản" style="z-index:120">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-md"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-crud" class="modal" role="dialog" aria-modal="true" aria-labelledby="crud-modal-title" style="z-index:120">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-md"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-pod" class="modal" role="dialog" aria-modal="true" aria-labelledby="pod-modal-title" style="z-index:130">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-lg"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-voucher" class="modal" role="dialog" aria-modal="true" aria-labelledby="voucher-modal-title" style="z-index:130">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-qr-order" class="modal" role="dialog" aria-modal="true" aria-labelledby="qr-order-modal-title" style="z-index:135">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-xl"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+<div id="modal-payment-cfg" class="modal" role="dialog" aria-modal="true" aria-labelledby="payment-cfg-title" style="z-index:135">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel max-w-lg"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+
+<div id="modal-auth" class="modal" role="dialog" aria-modal="true" aria-label="Đăng nhập hoặc đăng ký">
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel auth-panel max-w-[460px]"><button class="modal-x" data-act="close-modal" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button><div class="modal-content"></div></div>
+</div>
+
+<!-- ================= TRỢ LÝ CỬA HÀNG ================= -->
+<section id="chatPanel" class="chat-panel" role="dialog" aria-label="Trợ lý APEX SPORT" hidden>
+  <header class="chat-head">
+    <svg class="w-10 h-10 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+      <polygon points="16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8" fill="#fff"/>
+      <path d="M18.6 5 L8 17.4 H14.2 L12.4 27 L24 13.2 H17.6 Z" fill="#ea580c"/>
+    </svg>
+    <span class="flex-1 min-w-0"><span class="block font-extrabold leading-tight">Trợ lý APEX SPORT</span><span id="chatMode" class="block text-xs text-white/80">Trả lời tự động về cửa hàng</span></span>
+    <button type="button" id="chatSettings" class="w-8 h-8 rounded-full hover:bg-white/20" data-act="adm-ai-open" aria-label="Gắn API cho trợ lý" title="Gắn API cho trợ lý" hidden><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+    <button type="button" class="w-8 h-8 rounded-full hover:bg-white/20" data-act="chat-close" aria-label="Đóng trợ lý"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  </header>
+  <div id="chatLog" class="chat-log" aria-live="polite"></div>
+  <div id="chatChips" class="chat-chips"></div>
+  <form id="chatForm" class="chat-form" autocomplete="off">
+    <input id="chatInput" class="inp !py-2 !text-sm" maxlength="200" placeholder="Nhập câu hỏi về cửa hàng..." aria-label="Câu hỏi cho trợ lý">
+    <button type="submit" class="btn-primary !px-3.5 !py-2" aria-label="Gửi câu hỏi"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+  </form>
+</section>
+<button type="button" id="chatToggle" class="chat-fab" data-act="chat-toggle" aria-controls="chatPanel" aria-expanded="false" aria-label="Mở trợ lý APEX SPORT">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <defs><linearGradient id="chatGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient></defs>
+    <polygon points="16,1.5 29,8.8 29,23.2 16,30.5 3,23.2 3,8.8" fill="url(#chatGrad)" stroke="rgba(255,255,255,.65)" stroke-width="1"/>
+    <g class="chat-logo-bubble">
+      <path d="M10.5 8.5h11a3.5 3.5 0 0 1 3.5 3.5v6a3.5 3.5 0 0 1-3.5 3.5H16l-5 4v-4h-.5A3.5 3.5 0 0 1 7 18v-6a3.5 3.5 0 0 1 3.5-3.5z" fill="#fff"/>
+      <path d="M17.8 9.8 L11.9 16.1 H15.5 L14.3 20.4 L20.4 13.7 H16.7 Z" fill="#ea580c"/>
+    </g>
+    <path class="chat-logo-x" d="M11.5 11.5l9 9M20.5 11.5l-9 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/core/config.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/vn-addresses.js"></script>
+<script src="js/core/api.js"></script>
+<script src="js/ui/images.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/features/auth.js"></script>
+<script src="js/features/cart.js"></script>
+<script src="js/ui/header.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/carousel.js"></script>
+<script src="js/features/vouchers.js"></script>
+<script src="js/features/home.js"></script>
+<script src="js/features/shop.js"></script>
+<script src="js/ui/vn-map.js"></script>
+<script src="js/features/addresses.js"></script>
+<script src="js/features/qr-payment.js"></script>
+<script src="js/features/checkout.js"></script>
+<script src="js/features/account.js"></script>
+<script src="js/features/shipper.js"></script>
+<script src="js/features/admin.js"></script>
+<script src="js/features/crud-admin.js"></script>
+<script src="js/features/reviews.js"></script>
+<script src="js/features/reports.js"></script>
+<script src="js/features/chatbot.js"></script>
+<script src="js/features/chat-settings.js"></script>
+<script src="js/features/events.js"></script>
+<script src="js/ui/effects.js"></script>
+<script src="js/core/main.js"></script>
+</body>
+</html>
