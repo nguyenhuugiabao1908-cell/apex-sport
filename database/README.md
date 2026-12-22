@@ -4,7 +4,7 @@
 
 Tra cứu theo từng thao tác website: [Hướng dẫn kiểm tra toàn bộ bảng và dữ liệu](HUONG_DAN_KIEM_TRA_DU_LIEU.md).
 
-**Cập nhật 06/11/2026:** database hiện có **21 bảng**, bổ sung `audit_logs` lưu dữ liệu trước/sau của các thao tác website. Xem [Lịch sử thay đổi](LICH_SU_THAY_DOI.md). Với database cũ chỉ chạy `04_audit_logs.sql`; không nhập lại schema/seed. Các số liệu 20 bảng bên dưới mô tả đợt thiết kế/nhập ban đầu.
+**Cập nhật 22/12/2026:** database hiện có **23 bảng và 2 view**: 21 bảng trong `01_schema.sql` (gồm `audit_logs`) cộng `user_addresses` (bản 06) và `product_reviews` (bản 11). Các bản 07–10 thêm cột cho giao hàng, voucher kho, thanh toán QR và hạng khách. Database cũ nhấp đúp `UPGRADE_DATABASE.cmd` ở thư mục gốc để áp dụng bản 06–11. Xem [Lịch sử thay đổi](LICH_SU_THAY_DOI.md). Các số liệu 20 và 21 bảng bên dưới là của các đợt nhập ban đầu.
 
 Đã bổ sung vai trò **staff – Nhân viên bán hàng**, tài khoản mẫu `nhanvien` và bảng quyền cho bốn nhóm sử dụng. Nâng cấp bằng `npm.cmd run setup:staff`; xem [PHAN_QUYEN.md](PHAN_QUYEN.md). Bộ seed hiện có 3 tài khoản mẫu.
 
@@ -16,7 +16,7 @@ Thiết kế dựa trên chức năng của website và các module `backend/ser
 
 | Tệp | Nội dung |
 |---|---|
-| `01_schema.sql` | Tạo database `apex_sport`, 21 bảng InnoDB, khóa ngoại, CHECK, 4 trigger và 2 view |
+| `01_schema.sql` | Tạo database `apex_sport`, 21 bảng InnoDB (đủ 23 bảng sau khi áp dụng bản 06 và 11), khóa ngoại, CHECK, 4 trigger và 2 view |
 | `02_seed.sql` | 32 sản phẩm, 159 SKU, 12 danh mục, 11 thương hiệu, 3 tài khoản mẫu, 3 mã giảm giá và bảng quyền |
 | `03_queries.sql` | 10 truy vấn đọc dữ liệu phục vụ giao diện, quản trị và đối soát |
 | `04_audit_logs.sql` | Thêm bảng nhật ký vào database cũ; giữ nguyên dữ liệu |
@@ -27,6 +27,13 @@ Thiết kế dựa trên chức năng của website và các module `backend/ser
 | `ERD.md` | Sơ đồ quan hệ và giải thích các liên kết |
 | `verify-isolated.cjs` | Kiểm thử bằng một MySQL tạm trên cổng riêng, không dùng dữ liệu dịch vụ MySQL84 |
 | `import-mysql.ps1` | Nhập schema/dữ liệu vào MySQL đang chạy bằng mật khẩu nhập trực tiếp trên máy |
+| `06_user_addresses.sql` | Thêm bảng `user_addresses` (sổ địa chỉ giao hàng) |
+| `07_shipping_workflow.sql` | Thêm trạng thái bàn giao vận chuyển, shipper, mã vận đơn, ảnh xác nhận giao vào `orders` |
+| `08_voucher_warehouse.sql` | Thêm `is_public`, `usage_limit` cho `coupons` (kho voucher) |
+| `09_qr_payment_flow.sql` | Thêm hạn thanh toán 10 phút cho đơn chuyển khoản QR |
+| `10_customer_tier.sql` | Thêm `users.tier_override` (hạng khách chọn tay) |
+| `11_product_reviews.sql` | Thêm bảng `product_reviews` (đánh giá sản phẩm) |
+| `upgrade-all.ps1` | Sao lưu rồi chạy lần lượt bản 06–11; chạy lại nhiều lần vẫn an toàn (gọi qua `UPGRADE_DATABASE.cmd`) |
 
 ## Chạy tự động trên MySQL đang dùng
 
@@ -41,7 +48,7 @@ Chương trình kết nối `127.0.0.1:3306`, mặc định tài khoản `root`.
 Sau khi thành công, refresh **Schemas** trong kết nối MySQL Workbench để thấy `apex_sport`. Các tệp sau được xuất từ chính MySQL đang chạy:
 
 - `import-result.json`: trạng thái nhập và số lượng đã kiểm tra, không chứa mật khẩu.
-- `WORD_DATABASE.md`: cấu trúc 21 bảng và quan hệ khóa ngoại để sử dụng trong báo cáo Word.
+- `WORD_DATABASE.md`: cấu trúc 23 bảng và quan hệ khóa ngoại (sinh lại ngày 22/12/2026 từ database có đủ bản 06–11) để sử dụng trong báo cáo Word.
 - `DATABASE_COLUMNS.tsv`: danh sách cột, kiểu dữ liệu, NULL, khóa và mô tả; có thể mở trong Excel rồi đưa vào Word.
 - `DATABASE_RELATIONSHIPS.tsv`: các cặp bảng/cột tham chiếu.
 

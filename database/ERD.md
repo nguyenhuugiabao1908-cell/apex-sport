@@ -1,6 +1,6 @@
 # Sơ đồ cơ sở dữ liệu APEX SPORT
 
-Sơ đồ gồm 21 bảng; khóa chính là `id`, trừ bảng mã vai trò/quyền và bảng nối quyền. Bảng lịch sử chung `audit_logs` được bổ sung ngày 06/11/2026.
+Sơ đồ gồm **23 bảng**; khóa chính là `id`, trừ bảng mã vai trò/quyền và bảng nối quyền. Bảng nền (`01_schema.sql`) có 21 bảng, gồm cả `audit_logs`. Hai bảng bổ sung sau: `user_addresses` (sổ địa chỉ, bản 06) và `product_reviews` (đánh giá sản phẩm, bản 11). Các bản 07–10 chỉ thêm cột (giao hàng, voucher kho, hạn thanh toán QR, hạng khách) nên không đổi số bảng.
 
 ```mermaid
 erDiagram
@@ -32,9 +32,16 @@ erDiagram
     product_variants ||--o{ inventory_movements : "biến động kho"
     orders o|--o{ inventory_movements : "đơn liên quan"
     users o|--o{ inventory_movements : "người thao tác"
+    users ||--o{ user_addresses : "sổ địa chỉ"
+    users ||--o{ product_reviews : "người đánh giá"
+    products ||--o{ product_reviews : "được đánh giá"
+    users o|--o{ orders : "shipper giao đơn"
 ```
 
 - `carts.user_id` có thể rỗng với giỏ khách vãng lai; khi đó bắt buộc có `guest_token_hash` và hạn sử dụng. Mỗi tài khoản có tối đa một giỏ.
+- `user_addresses`: mỗi tài khoản có nhiều địa chỉ; backend bảo đảm chỉ một địa chỉ mặc định (không phải ràng buộc SQL); khi đặt hàng, địa chỉ được sao vào `orders` nên sửa sổ địa chỉ không đổi đơn cũ.
+- `product_reviews`: mỗi khách chỉ có một đánh giá cho mỗi sản phẩm (khóa duy nhất `user_id, product_id`), điểm 1–5; trạng thái `visible` hoặc `hidden` do Admin điều khiển. Chỉ khách đã nhận hàng mới được đánh giá (kiểm tra ở backend, không phải ràng buộc SQL).
+- `orders.shipper_id` trỏ tới `users` (vai trò shipper), `NULL` khi đơn chưa giao cho ai.
 - Mỗi SKU thuộc đúng một sản phẩm, một lựa chọn và một màu. Khóa ngoại ghép ngăn việc lấy size/màu của sản phẩm khác để tạo SKU.
 - Sản phẩm không có size hoặc màu vẫn có bản ghi lựa chọn/màu với chuỗi rỗng để tạo được một SKU mặc định.
 - Một đơn hợp lệ cần ít nhất một dòng hàng và một bản ghi thanh toán. API tạo chúng cùng giao dịch; sơ đồ thể hiện số lượng tối thiểu mà khóa ngoại thực sự đảm bảo.

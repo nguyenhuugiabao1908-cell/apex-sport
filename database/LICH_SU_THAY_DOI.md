@@ -1,6 +1,6 @@
 # Lịch sử thay đổi dữ liệu
 
-Chức năng bổ sung ngày 06/11/2026. Database hiện có **21 bảng**, thêm `audit_logs` bên cạnh 20 bảng nghiệp vụ cũ. Không thể dựng lại các thay đổi trước khi bật chức năng.
+Chức năng bổ sung ngày 06/11/2026, khi database có **21 bảng** (thêm `audit_logs` bên cạnh 20 bảng nghiệp vụ cũ). Đến 22/12/2026 database có **23 bảng** nhờ `user_addresses` và `product_reviews`. Không thể dựng lại các thay đổi trước khi bật chức năng.
 
 ## Xem trên website
 
@@ -78,7 +78,7 @@ Nhật ký chỉ chụp những trường nghiệp vụ đã chọn, không sao 
 
 ## Cài mới hoặc nâng cấp
 
-- Cài mới: `01_schema.sql` đã có đủ 21 bảng. Sau đó nhập seed một lần khi database trống.
+- Cài mới: `01_schema.sql` đã có 21 bảng (gồm `audit_logs`); chạy tiếp các bản `06`–`11` hoặc `UPGRADE_DATABASE.cmd` để đủ 23 bảng. Nhập seed một lần khi database trống.
 - Database cũ: chỉ chạy `04_audit_logs.sql` bằng root trong Workbench, hoặc chạy `database/enable-history.ps1` và nhập mật khẩu MySQL tại cửa sổ. Script chỉ thêm bảng còn thiếu, không nhập seed, không xóa dữ liệu, không cấp thêm quyền DDL cho backend.
 - Chạy lại migration không làm mất lịch sử. Backend kiểm tra bảng tồn tại khi khởi động.
 

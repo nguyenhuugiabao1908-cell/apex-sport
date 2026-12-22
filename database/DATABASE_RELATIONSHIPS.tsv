@@ -13,11 +13,14 @@ order_items	variant_id	product_variants	id
 order_status_history	order_id	orders	id
 order_status_history	changed_by	users	id
 orders	coupon_id	coupons	id
+orders	shipper_id	users	id
 orders	user_id	users	id
 password_reset_tokens	user_id	users	id
 payments	order_id	orders	id
 product_colors	product_id	products	id
 product_options	product_id	products	id
+product_reviews	product_id	products	id
+product_reviews	user_id	users	id
 product_variants	product_id	product_colors	product_id
 product_variants	color_id	product_colors	id
 product_variants	product_id	product_options	product_id
@@ -27,5 +30,6 @@ products	brand_id	brands	id
 products	category_id	categories	id
 role_permissions	permission_code	permissions	code
 role_permissions	role_code	roles	code
+user_addresses	user_id	users	id
 user_sessions	user_id	users	id
 users	role_code	roles	code

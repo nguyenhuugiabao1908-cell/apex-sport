@@ -1,16 +1,18 @@
-# C?u tr?c database APEX SPORT ?? t?o tr?n MySQL
+# Cấu trúc database APEX SPORT đã tạo trên MySQL
 
-Database: **apex_sport**. B?n xu?t c?u tr?c c?p nh?t ng?y 06/11/2026, g?m **21 b?ng** sau khi th?m nh?t k? thay ??i.
+Database: **apex_sport**. MySQL: **8.4.6**.
 
-Ch? xu?t c?u tr?c v? s? l??ng d?ng; kh?ng xu?t gi? tr? m?t kh?u, hash, token ho?c d? li?u c? nh?n.
+Cập nhật ngày 22/12/2026: **23 bảng**, 2 view, 4 trigger, sau khi chạy `01_schema.sql`, `02_seed.sql` và các bản nâng cấp `04` đến `11`. Hai bảng thêm so với bản 21 bảng là `user_addresses` (sổ địa chỉ, bản 06) và `product_reviews` (đánh giá sản phẩm, bản 11). Các bản 07, 08, 09, 10 thêm cột vào bảng `orders`, `order_status_history`, `coupons`, `users`.
 
-H??ng d?n nh?t k?: [LICH_SU_THAY_DOI.md](LICH_SU_THAY_DOI.md).
+Số dòng ghi bên dưới là của **dữ liệu mẫu cài mới** (32 sản phẩm, 159 biến thể); database đang dùng sẽ có số dòng khác.
 
-Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md).
+Chỉ xuất cấu trúc và số lượng dòng, không xuất mật khẩu, hash, token hoặc dữ liệu cá nhân.
 
-## B?ng audit_logs (0 d?ng)
+Tài liệu liên quan: [Lịch sử thay đổi](LICH_SU_THAY_DOI.md), [Phân quyền](PHAN_QUYEN.md), [Sơ đồ ERD](ERD.md).
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+## Bảng audit_logs (0 dòng)
+
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | actor_id | bigint unsigned | YES | MUL |  |  |
@@ -24,17 +26,17 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | changes | json | NO |  |  |  |
 | created_at | datetime(3) | NO | MUL | DEFAULT_GENERATED |  |
 
-## B?ng brands (11 d?ng)
+## Bảng brands (11 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | smallint unsigned | NO | PRI | auto_increment |  |
 | name | varchar(100) | NO | UNI |  |  |
 | is_active | tinyint(1) | NO |  |  |  |
 
-## B?ng cart_items (0 d?ng)
+## Bảng cart_items (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | cart_id | bigint unsigned | NO | MUL |  |  |
@@ -43,9 +45,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng carts (8 d?ng)
+## Bảng carts (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | user_id | bigint unsigned | YES | UNI |  |  |
@@ -55,9 +57,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng categories (12 d?ng)
+## Bảng categories (12 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | smallint unsigned | NO | PRI | auto_increment |  |
 | parent_id | smallint unsigned | YES | MUL |  |  |
@@ -68,9 +70,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | sort_order | smallint unsigned | NO |  |  |  |
 | is_active | tinyint(1) | NO |  |  |  |
 
-## B?ng coupons (3 d?ng)
+## Bảng coupons (3 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | code | varchar(40) | NO | UNI |  |  |
@@ -78,13 +80,15 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | discount_type | enum('percent','fixed','ship') | NO |  |  |  |
 | value | decimal(14,0) | NO |  |  |  |
 | min_order_amount | decimal(14,0) | NO |  |  |  |
+| is_public | tinyint(1) | NO |  |  | TRUE = shown publicly; FALSE = secret code |
+| usage_limit | int unsigned | YES |  |  | NULL = unlimited accounts; >0 = max total redemptions |
 | starts_at | datetime(3) | YES |  |  |  |
 | expires_at | datetime(3) | YES |  |  |  |
 | is_active | tinyint(1) | NO |  |  |  |
 
-## B?ng inventory_movements (157 d?ng)
+## Bảng inventory_movements (157 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | variant_id | bigint unsigned | NO | MUL |  |  |
@@ -96,9 +100,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | note | varchar(500) | NO |  |  |  |
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 
-## B?ng order_items (0 d?ng)
+## Bảng order_items (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | order_id | bigint unsigned | NO | MUL |  |  |
@@ -113,21 +117,22 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | quantity | int unsigned | NO |  |  |  |
 | line_total | decimal(14,0) | YES |  | STORED GENERATED |  |
 
-## B?ng order_status_history (0 d?ng)
+## Bảng order_status_history (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | order_id | bigint unsigned | NO | MUL |  |  |
 | changed_by | bigint unsigned | YES | MUL |  |  |
-| from_status | enum('pending','shipping','completed','cancelled') | YES |  |  |  |
-| to_status | enum('pending','shipping','completed','cancelled') | NO |  |  |  |
+| from_status | enum('pending','preparing','handed_over','shipping','completed','cancelled') | YES |  |  |  |
+| to_status | enum('pending','preparing','handed_over','shipping','completed','cancelled') | NO |  |  |  |
 | note | varchar(500) | NO |  |  |  |
+| proof_image_url | varchar(2048) | YES |  |  |  |
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 
-## B?ng orders (0 d?ng)
+## Bảng orders (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | order_code | varchar(50) | NO | UNI |  |  |
@@ -139,19 +144,29 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | recipient_email | varchar(254) | NO |  |  |  |
 | shipping_address | varchar(500) | NO |  |  |  |
 | customer_note | text | YES |  |  |  |
-| status | enum('pending','shipping','completed','cancelled') | NO | MUL |  |  |
+| tracking_code | varchar(40) | YES |  |  |  |
+| shipper_id | bigint unsigned | YES | MUL |  |  |
+| status | enum('pending','preparing','handed_over','shipping','completed','cancelled') | NO | MUL |  |  |
 | subtotal | decimal(14,0) | NO |  |  |  |
 | discount_amount | decimal(14,0) | NO |  |  |  |
 | shipping_fee | decimal(14,0) | NO |  |  |  |
 | total_amount | decimal(14,0) | YES |  | STORED GENERATED |  |
+| confirmed_at | datetime(3) | YES |  |  |  |
+| handed_over_at | datetime(3) | YES |  |  |  |
+| shipping_started_at | datetime(3) | YES |  |  |  |
+| shipper_delivered_at | datetime(3) | YES |  |  |  |
+| auto_complete_at | datetime(3) | YES |  |  |  |
+| payment_expires_at | datetime(3) | YES |  |  | 10-minute payment window for unpaid QR orders |
+| delivery_proof_image | varchar(2048) | YES |  |  |  |
+| delivery_note | varchar(500) | NO |  |  |  |
 | cancelled_at | datetime(3) | YES |  |  |  |
 | completed_at | datetime(3) | YES |  |  |  |
 | created_at | datetime(3) | NO | MUL | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng password_reset_tokens (0 d?ng)
+## Bảng password_reset_tokens (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | user_id | bigint unsigned | NO | MUL |  |  |
@@ -161,9 +176,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | used_at | datetime(3) | YES |  |  |  |
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 
-## B?ng payments (0 d?ng)
+## Bảng payments (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | order_id | bigint unsigned | NO | UNI |  |  |
@@ -176,16 +191,16 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng permissions (9 d?ng)
+## Bảng permissions (13 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | code | varchar(64) | NO | PRI |  |  |
 | name | varchar(120) | NO |  |  |  |
 
-## B?ng product_colors (51 d?ng)
+## Bảng product_colors (51 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | product_id | bigint unsigned | NO | MUL |  |  |
@@ -193,18 +208,31 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | image_url | varchar(2048) | YES |  |  | NULL falls back to products.main_image_url |
 | sort_order | smallint unsigned | NO |  |  |  |
 
-## B?ng product_options (99 d?ng)
+## Bảng product_options (99 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | product_id | bigint unsigned | NO | MUL |  |  |
 | value | varchar(80) | NO |  |  | 39, XL, 10kg; empty = no option |
 | sort_order | smallint unsigned | NO |  |  |  |
 
-## B?ng product_variants (159 d?ng)
+## Bảng product_reviews (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
+|---|---|---|---|---|---|
+| id | bigint unsigned | NO | PRI | auto_increment |  |
+| product_id | bigint unsigned | NO | MUL |  |  |
+| user_id | bigint unsigned | NO | MUL |  |  |
+| rating | tinyint unsigned | NO |  |  |  |
+| comment | varchar(1000) | NO |  |  |  |
+| status | enum('visible','hidden') | NO |  |  |  |
+| created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
+| updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
+
+## Bảng product_variants (159 dòng)
+
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | product_id | bigint unsigned | NO | MUL |  |  |
@@ -215,9 +243,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | is_active | tinyint(1) | NO |  |  |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng products (32 d?ng)
+## Bảng products (32 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | public_code | varchar(40) | NO | UNI |  | Existing frontend ID, e.g. p01 |
@@ -236,23 +264,43 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## B?ng role_permissions (11 d?ng)
+## Bảng role_permissions (21 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | role_code | varchar(16) | NO | PRI |  |  |
 | permission_code | varchar(64) | NO | PRI |  |  |
 
-## B?ng roles (3 d?ng)
+## Bảng roles (5 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | code | varchar(16) | NO | PRI |  |  |
 | name | varchar(80) | NO |  |  |  |
 
-## B?ng user_sessions (3 d?ng)
+## Bảng user_addresses (0 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
+|---|---|---|---|---|---|
+| id | bigint unsigned | NO | PRI | auto_increment |  |
+| public_code | varchar(40) | NO | UNI |  |  |
+| user_id | bigint unsigned | NO | MUL |  |  |
+| recipient_name | varchar(120) | NO |  |  |  |
+| recipient_phone | varchar(20) | NO |  |  |  |
+| province_code | varchar(10) | NO |  |  |  |
+| province_name | varchar(120) | NO |  |  |  |
+| ward_code | varchar(20) | NO |  |  |  |
+| ward_name | varchar(120) | NO |  |  |  |
+| street_address | varchar(300) | NO |  |  |  |
+| full_address | varchar(500) | NO |  |  |  |
+| address_type | enum('home','office') | NO |  |  |  |
+| is_default | tinyint(1) | NO |  |  |  |
+| created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
+| updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
+
+## Bảng user_sessions (0 dòng)
+
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | user_id | bigint unsigned | NO | MUL |  |  |
@@ -261,9 +309,9 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | revoked_at | datetime(3) | YES |  |  |  |
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 
-## B?ng users (2 d?ng)
+## Bảng users (4 dòng)
 
-| Thu?c t?nh | Ki?u d? li?u | Cho ph?p NULL | Kh?a | B? sung | M? t? |
+| Thuộc tính | Kiểu dữ liệu | Cho phép NULL | Khóa | Bổ sung | Mô tả |
 |---|---|---|---|---|---|
 | id | bigint unsigned | NO | PRI | auto_increment |  |
 | public_code | varchar(40) | NO | UNI |  | Existing frontend ID, e.g. u_demo |
@@ -275,12 +323,13 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | default_address | varchar(500) | NO |  |  |  |
 | password_hash | varchar(255) | NO |  |  |  |
 | status | enum('active','locked','deleted') | NO |  |  |  |
+| tier_override | tinyint unsigned | YES |  |  | NULL = automatic customer tier |
 | created_at | datetime(3) | NO |  | DEFAULT_GENERATED |  |
 | updated_at | datetime(3) | NO |  | DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3) |  |
 
-## Quan h? kh?a ngo?i
+## Quan hệ khóa ngoại
 
-| B?ng con | C?t | B?ng cha | C?t tham chi?u |
+| Bảng con | Cột | Bảng cha | Cột tham chiếu |
 |---|---|---|---|
 | audit_logs | actor_id | users | id |
 | cart_items | cart_id | carts | id |
@@ -296,11 +345,14 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | order_status_history | order_id | orders | id |
 | order_status_history | changed_by | users | id |
 | orders | coupon_id | coupons | id |
+| orders | shipper_id | users | id |
 | orders | user_id | users | id |
 | password_reset_tokens | user_id | users | id |
 | payments | order_id | orders | id |
 | product_colors | product_id | products | id |
 | product_options | product_id | products | id |
+| product_reviews | product_id | products | id |
+| product_reviews | user_id | users | id |
 | product_variants | product_id | product_colors | product_id |
 | product_variants | color_id | product_colors | id |
 | product_variants | product_id | product_options | product_id |
@@ -310,5 +362,6 @@ Ph?n quy?n b?n nh?m s? d?ng v? vai tr? nh?n vi?n: [PHAN_QUYEN.md](PHAN_QUYEN.md)
 | products | category_id | categories | id |
 | role_permissions | permission_code | permissions | code |
 | role_permissions | role_code | roles | code |
+| user_addresses | user_id | users | id |
 | user_sessions | user_id | users | id |
 | users | role_code | roles | code |

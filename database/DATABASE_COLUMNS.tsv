@@ -40,6 +40,8 @@ coupons	label	varchar(255)	NO
 coupons	discount_type	enum('percent','fixed','ship')	NO			
 coupons	value	decimal(14,0)	NO			
 coupons	min_order_amount	decimal(14,0)	NO			
+coupons	is_public	tinyint(1)	NO			TRUE = shown publicly; FALSE = secret code
+coupons	usage_limit	int unsigned	YES			NULL = unlimited accounts; >0 = max total redemptions
 coupons	starts_at	datetime(3)	YES			
 coupons	expires_at	datetime(3)	YES			
 coupons	is_active	tinyint(1)	NO			
@@ -67,9 +69,10 @@ order_items	line_total	decimal(14,0)	YES		STORED GENERATED
 order_status_history	id	bigint unsigned	NO	PRI	auto_increment	
 order_status_history	order_id	bigint unsigned	NO	MUL		
 order_status_history	changed_by	bigint unsigned	YES	MUL		
-order_status_history	from_status	enum('pending','shipping','completed','cancelled')	YES			
-order_status_history	to_status	enum('pending','shipping','completed','cancelled')	NO			
+order_status_history	from_status	enum('pending','preparing','handed_over','shipping','completed','cancelled')	YES			
+order_status_history	to_status	enum('pending','preparing','handed_over','shipping','completed','cancelled')	NO			
 order_status_history	note	varchar(500)	NO			
+order_status_history	proof_image_url	varchar(2048)	YES			
 order_status_history	created_at	datetime(3)	NO		DEFAULT_GENERATED	
 orders	id	bigint unsigned	NO	PRI	auto_increment	
 orders	order_code	varchar(50)	NO	UNI		
@@ -81,11 +84,21 @@ orders	recipient_phone	varchar(20)	NO
 orders	recipient_email	varchar(254)	NO			
 orders	shipping_address	varchar(500)	NO			
 orders	customer_note	text	YES			
-orders	status	enum('pending','shipping','completed','cancelled')	NO	MUL		
+orders	tracking_code	varchar(40)	YES			
+orders	shipper_id	bigint unsigned	YES	MUL		
+orders	status	enum('pending','preparing','handed_over','shipping','completed','cancelled')	NO	MUL		
 orders	subtotal	decimal(14,0)	NO			
 orders	discount_amount	decimal(14,0)	NO			
 orders	shipping_fee	decimal(14,0)	NO			
 orders	total_amount	decimal(14,0)	YES		STORED GENERATED	
+orders	confirmed_at	datetime(3)	YES			
+orders	handed_over_at	datetime(3)	YES			
+orders	shipping_started_at	datetime(3)	YES			
+orders	shipper_delivered_at	datetime(3)	YES			
+orders	auto_complete_at	datetime(3)	YES			
+orders	payment_expires_at	datetime(3)	YES			10-minute payment window for unpaid QR orders
+orders	delivery_proof_image	varchar(2048)	YES			
+orders	delivery_note	varchar(500)	NO			
 orders	cancelled_at	datetime(3)	YES			
 orders	completed_at	datetime(3)	YES			
 orders	created_at	datetime(3)	NO	MUL	DEFAULT_GENERATED	
@@ -118,6 +131,14 @@ product_options	id	bigint unsigned	NO	PRI	auto_increment
 product_options	product_id	bigint unsigned	NO	MUL		
 product_options	value	varchar(80)	NO			39, XL, 10kg; empty = no option
 product_options	sort_order	smallint unsigned	NO			
+product_reviews	id	bigint unsigned	NO	PRI	auto_increment	
+product_reviews	product_id	bigint unsigned	NO	MUL		
+product_reviews	user_id	bigint unsigned	NO	MUL		
+product_reviews	rating	tinyint unsigned	NO			
+product_reviews	comment	varchar(1000)	NO			
+product_reviews	status	enum('visible','hidden')	NO			
+product_reviews	created_at	datetime(3)	NO		DEFAULT_GENERATED	
+product_reviews	updated_at	datetime(3)	NO		DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)	
 product_variants	id	bigint unsigned	NO	PRI	auto_increment	
 product_variants	product_id	bigint unsigned	NO	MUL		
 product_variants	option_id	bigint unsigned	NO			
@@ -146,6 +167,21 @@ role_permissions	role_code	varchar(16)	NO	PRI
 role_permissions	permission_code	varchar(64)	NO	PRI		
 roles	code	varchar(16)	NO	PRI		
 roles	name	varchar(80)	NO			
+user_addresses	id	bigint unsigned	NO	PRI	auto_increment	
+user_addresses	public_code	varchar(40)	NO	UNI		
+user_addresses	user_id	bigint unsigned	NO	MUL		
+user_addresses	recipient_name	varchar(120)	NO			
+user_addresses	recipient_phone	varchar(20)	NO			
+user_addresses	province_code	varchar(10)	NO			
+user_addresses	province_name	varchar(120)	NO			
+user_addresses	ward_code	varchar(20)	NO			
+user_addresses	ward_name	varchar(120)	NO			
+user_addresses	street_address	varchar(300)	NO			
+user_addresses	full_address	varchar(500)	NO			
+user_addresses	address_type	enum('home','office')	NO			
+user_addresses	is_default	tinyint(1)	NO			
+user_addresses	created_at	datetime(3)	NO		DEFAULT_GENERATED	
+user_addresses	updated_at	datetime(3)	NO		DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)	
 user_sessions	id	bigint unsigned	NO	PRI	auto_increment	
 user_sessions	user_id	bigint unsigned	NO	MUL		
 user_sessions	token_hash	binary(32)	NO	UNI		SHA-256 of a random session token; never the raw token
@@ -162,5 +198,6 @@ users	phone	varchar(20)	NO
 users	default_address	varchar(500)	NO			
 users	password_hash	varchar(255)	NO			
 users	status	enum('active','locked','deleted')	NO			
+users	tier_override	tinyint unsigned	YES			NULL = automatic customer tier
 users	created_at	datetime(3)	NO		DEFAULT_GENERATED	
 users	updated_at	datetime(3)	NO		DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)	

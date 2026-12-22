@@ -2,7 +2,7 @@
 
 > Một số số liệu bên dưới viết trước khi có shipper, sổ địa chỉ và hạng khách hàng. Số liệu mới nhất: [BAO_CAO.md](BAO_CAO.md).
 
-Đối chiếu với `01_schema.sql` và các service backend hiện tại. Database gồm **21 bảng và 2 view**. Tài liệu này chỉ hướng dẫn đọc dữ liệu, không thay đổi database.
+Đối chiếu với `01_schema.sql` và các service backend hiện tại. Database gồm **23 bảng và 2 view** (21 bảng trong `01_schema.sql`, thêm `user_addresses` và `product_reviews` từ bản nâng cấp 06 và 11). Tài liệu này chỉ hướng dẫn đọc dữ liệu, không thay đổi database.
 
 Để xem **giá cũ → giá mới**, người sửa và thời điểm, mở bảng `audit_logs` hoặc tab **Lịch sử thay đổi** trong Admin. Chi tiết: [LICH_SU_THAY_DOI.md](LICH_SU_THAY_DOI.md). Bảng nghiệp vụ như `products` vẫn giữ giá trị hiện tại.
 
@@ -25,13 +25,13 @@ Vai trò bổ sung `staff` là Nhân viên bán hàng, chỉ tra cứu sản ph�
 | `users` | Tài khoản, hồ sơ, vai trò, trạng thái và mật khẩu băm | Đăng ký, sửa hồ sơ, đổi mật khẩu, cấp quyền, khóa/mở khóa, xóa tài khoản | `id`, `public_code`, `full_name`, `email`, `phone`, `default_address`, `role_code`, `status`, `updated_at` |
 | `user_sessions` | Phiên đăng nhập và thời hạn/thu hồi | Đăng nhập tạo phiên; đăng xuất thu hồi; thay đổi quyền/khóa/xóa tài khoản thu hồi phiên | `id`, `user_id`, `created_at`, `expires_at`, `revoked_at` |
 | `password_reset_tokens` | Yêu cầu khôi phục mật khẩu, mã băm, số lần sai và thời hạn | Xin mã, nhập sai mã, đặt lại mật khẩu | `id`, `user_id`, `attempts`, `created_at`, `expires_at`, `used_at` |
-| `categories` | Danh mục và danh mục con | Kiểm tra sản phẩm thuộc nhóm nào; chưa có màn hình CRUD danh mục | `id`, `parent_id`, `code`, `name`, `is_active` |
-| `brands` | Thương hiệu | Thêm/sửa sản phẩm với thương hiệu mới sẽ tạo thương hiệu nếu chưa có; đổi thương hiệu sẽ đổi liên kết sản phẩm | `id`, `name`, `is_active` |
+| `categories` | Danh mục và danh mục con | Kiểm tra sản phẩm thuộc nhóm nào; Admin thêm/sửa/xóa ở tab **Danh mục & Thương hiệu** | `id`, `parent_id`, `code`, `name`, `is_active` |
+| `brands` | Thương hiệu | Admin thêm/sửa/xóa ở tab **Danh mục & Thương hiệu**; thêm/sửa sản phẩm với thương hiệu mới cũng tạo thương hiệu nếu chưa có; đổi thương hiệu sẽ đổi liên kết sản phẩm | `id`, `name`, `is_active` |
 | `products` | Thông tin chung sản phẩm: tên, mô tả, giá, ảnh chính, nổi bật, số bán, trạng thái | Thêm/sửa/xóa sản phẩm | `id`, `public_code`, `name`, `category_id`, `brand_id`, `price`, `old_price`, `main_image_url`, `featured`, `sold_count`, `status`, `updated_at` |
 | `product_options` | Size/quy cách như 39, XL, 10kg | Sửa danh sách size/quy cách trong form sản phẩm | `id`, `product_id`, `value`, `sort_order` |
 | `product_colors` | Màu và đường dẫn ảnh riêng từng màu | Sửa màu/ảnh theo màu của sản phẩm | `id`, `product_id`, `name`, `image_url`, `sort_order` |
 | `product_variants` | SKU, tổ hợp size–màu và tồn kho từng tổ hợp | Sửa tồn/size/màu; đặt hàng trừ kho; hủy đơn hoàn kho | `id`, `product_id`, `option_id`, `color_id`, `sku`, `stock`, `is_active` |
-| `coupons` | Định nghĩa mã giảm giá, loại giảm, điều kiện và hiệu lực | Kiểm tra tại sao mã áp dụng được/không được; chưa có màn hình CRUD mã | `code`, `discount_type`, `value`, `min_order_amount`, `starts_at`, `expires_at`, `is_active` |
+| `coupons` | Định nghĩa mã giảm giá, loại giảm, điều kiện và hiệu lực | Kiểm tra tại sao mã áp dụng được/không được; Admin thêm/sửa/xóa ở tab **Kho Voucher** | `code`, `discount_type`, `value`, `min_order_amount`, `starts_at`, `expires_at`, `is_active` |
 | `carts` | Giỏ của tài khoản hoặc khách và mã giảm giá đang chọn | Kiểm tra chủ giỏ, áp/bỏ mã; giỏ rỗng vẫn có thể tồn tại | `id`, `user_id`, `coupon_id`, `expires_at` |
 | `cart_items` | Các SKU trong giỏ và số lượng | Thêm giỏ, tăng/giảm số lượng, xóa dòng, xóa giỏ; đặt hàng thành công xóa các dòng đã mua | `id`, `cart_id`, `variant_id`, `quantity`, `updated_at` |
 | `orders` | Phần chung đơn: người nhận, địa chỉ, tổng tiền và trạng thái | Đặt hàng, duyệt giao, hoàn thành, hủy đơn | `id`, `order_code`, `user_id`, `status`, `subtotal`, `discount_amount`, `shipping_fee`, `total_amount`, `cancelled_at`, `completed_at` |
@@ -40,6 +40,8 @@ Vai trò bổ sung `staff` là Nhân viên bán hàng, chỉ tra cứu sản ph�
 | `order_status_history` | Lịch sử chuyển trạng thái đơn, người thực hiện | Tạo đơn, duyệt giao, hoàn thành, hủy đơn | `order_id`, `changed_by`, `from_status`, `to_status`, `note`, `created_at` |
 | `inventory_movements` | Lịch sử tăng/giảm tồn SKU | Khởi tạo tồn, điều chỉnh tồn, bán hàng, hủy đơn | `variant_id`, `order_id`, `changed_by`, `movement_type`, `quantity_delta`, `stock_after`, `note`, `created_at` |
 | `audit_logs` | Nhật ký thay đổi nghiệp vụ website, dữ liệu trước/sau và người thực hiện | Tra lịch sử sửa giá, thêm/sửa/xóa sản phẩm/tài khoản, thay đổi giỏ/đơn từ khi bật chức năng | `actor_name`, `action`, `entity_type`, `entity_id`, `entity_label`, `changes`, `before_data`, `after_data`, `created_at` |
+| `user_addresses` | Sổ địa chỉ giao hàng của từng tài khoản (tỉnh, phường/xã, địa chỉ cụ thể, mặc định) | Thêm/sửa/xóa địa chỉ, đặt mặc định ở trang Tài khoản | `id`, `user_id`, `full_address`, `address_type`, `is_default` |
+| `product_reviews` | Điểm sao (1–5) và nhận xét của khách cho sản phẩm; Admin có thể ẩn | Khách đã nhận hàng viết/sửa/xóa đánh giá; Admin ẩn hoặc xóa | `id`, `product_id`, `user_id`, `rating`, `comment`, `status` |
 
 ## Tra nhanh theo thao tác website
 
@@ -57,6 +59,9 @@ Vai trò bổ sung `staff` là Nhân viên bán hàng, chỉ tra cứu sản ph�
 | Admin xóa tài khoản | `users` | `status='deleted'`, thu hồi phiên, xóa giỏ; đơn cũ giữ lại |
 | Thêm/sửa sản phẩm | `products` | `brands`, `product_options`, `product_colors`, `product_variants`; ghi biến động kho nếu số lượng từng SKU đổi |
 | Xóa sản phẩm | `products` | `status='deleted'`; xóa dòng giỏ liên quan; không xóa chi tiết đơn, không tự đưa tồn SKU về 0 |
+| Thêm/sửa/xóa địa chỉ giao hàng | `user_addresses` | Đặt địa chỉ mặc định thì các địa chỉ khác bỏ mặc định và `users.default_address` được cập nhật; đơn đã đặt giữ bản sao địa chỉ |
+| Viết, sửa, xóa đánh giá | `product_reviews` | Chỉ khi có đơn Đã giao chứa sản phẩm; điểm sao hiển thị trên sản phẩm là trung bình các đánh giá đang `visible` |
+| Admin thêm/sửa/xóa danh mục, thương hiệu | `categories`, `brands` | Có ghi `audit_logs`; danh mục/thương hiệu đã từng có sản phẩm (kể cả đã xóa) không xóa hẳn được, chỉ ẩn danh mục |
 | Thêm/sửa/xóa dòng giỏ | `cart_items` | `carts` xác định giỏ; không trừ tồn kho |
 | Áp/bỏ mã giảm giá | `carts` | Sửa `coupon_id`; không sửa định nghĩa trong `coupons` |
 | Đặt hàng thành công | `orders`, `order_items` | Tạo `payments`, lịch sử đơn, biến động kho; giảm tồn SKU, tăng `sold_count`, xóa dòng giỏ, bỏ mã trên giỏ |
@@ -179,4 +184,4 @@ SELECT role_code, permission_code FROM role_permissions ORDER BY role_code, perm
 - `backend/services/product-service.js`: sản phẩm, thương hiệu, size/màu, SKU, ảnh và điều chỉnh kho.
 - `backend/services/order-service.js`: đặt/hủy đơn, chuyển trạng thái, thanh toán ban đầu và biến động kho.
 - `backend/repositories/repository.js`: dữ liệu đọc trả về giao diện.
-- `database/01_schema.sql`: 21 bảng, ràng buộc và 2 view.
+- `database/01_schema.sql`: 21 bảng, ràng buộc và 2 view; `06_user_addresses.sql` và `11_product_reviews.sql` thêm 2 bảng còn lại, các bản 07–10 thêm cột.
