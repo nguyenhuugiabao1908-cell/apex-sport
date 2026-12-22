@@ -865,7 +865,7 @@ async function saveProductForm() {
 
   const payload = { ...data, options, colors, optLabel: variantLabel, colorImages, ...(useVariantMatrix ? { variantStocks } : {}) };
   await apiMutation('/admin/products' + (existing ? '/' + encodeURIComponent(existing.id) : ''), existing ? 'PUT' : 'POST', payload);
-  toast(`Đã ${existing ? 'cập nhật' : 'thêm'} sản phẩm "${data.name}" trong MySQL.`, 'success');
+  toast(`Đã ${existing ? 'cập nhật' : 'thêm'} sản phẩm "${data.name}" thành công.`, 'success');
   closeModal('modal-prodform');
   refreshAfterDataChange();
 }

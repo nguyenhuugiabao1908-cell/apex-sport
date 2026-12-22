@@ -391,7 +391,7 @@ async function openPendingOrderQrModal(orderId) {
             <i class="fa-solid fa-wand-magic-sparkles text-emerald-600" aria-hidden="true"></i> Giả lập chuyển tiền (Demo)
           </button>
           ${state.features?.passwordReset ? `<button type="button" class="btn-outline !py-2 !px-3 !text-xs !border-red-200 !text-red-700 hover:!bg-red-50" data-act="order-sim-expire-10m" data-id="${esc(o.id)}">
-            <i class="fa-solid fa-forward-fast" aria-hidden="true"></i> Tua hết 10p (Test tự xóa)
+            <i class="fa-solid fa-forward-fast" aria-hidden="true"></i> Giả lập quá 10 phút chưa thanh toán (Demo)
           </button>` : ''}
         </div>
         <button type="button" class="btn-outline !py-2" data-act="close-modal">Đóng</button>
@@ -475,14 +475,14 @@ async function openAdminPaymentConfigModal() {
 
         <div>
           <div class="flex items-center justify-between gap-2 mb-1">
-            <label class="lbl !mb-0" for="pcfg-token">SePay API Token (tùy chọn — đọc tiền thật ngay trên localhost)</label>
+            <label class="lbl !mb-0" for="pcfg-token">SePay API Token (tùy chọn — tự đối soát tiền chuyển khoản thật)</label>
             <span class="badge ${cfg.hasSepayToken ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
               ${cfg.hasSepayToken ? 'Đã gắn Token (' + esc(cfg.maskedToken) + ')' : 'Chưa gắn Token'}
             </span>
           </div>
           <input id="pcfg-token" name="sepayApiToken" type="password" class="inp font-mono" placeholder="${cfg.hasSepayToken ? 'Để trống nếu giữ nguyên Token hiện tại, hoặc dán Token mới...' : 'Dán API Token từ my.sepay.vn (Mục Cấu hình Công ty -> API Access)...'}" autocomplete="off" spellcheck="false">
           <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-            Khi dán <b>API Token</b> của <a href="https://my.sepay.vn" target="_blank" rel="noopener noreferrer" class="text-orange-600 font-semibold hover:underline">SePay.vn</a> (liên kết Vietcombank <b>${esc(b.accountNumber)}</b>), backend trên máy sẽ tự động đọc danh sách giao dịch mỗi 3 giây và mở sáng nút <b>Đặt hàng ngay</b> ngay khi người thật chuyển tiền đúng mã đơn — kể cả khi chạy <code>localhost:3000</code> không cần tên miền!
+            Khi dán <b>API Token</b> của <a href="https://my.sepay.vn" target="_blank" rel="noopener noreferrer" class="text-orange-600 font-semibold hover:underline">SePay.vn</a> (liên kết Vietcombank <b>${esc(b.accountNumber)}</b>), hệ thống sẽ tự động đọc danh sách giao dịch mỗi 3 giây và mở sáng nút <b>Đặt hàng ngay</b> ngay khi khách chuyển đúng mã đơn, không cần tên miền công khai.
           </p>
           ${cfg.hasSepayToken ? `<label class="inline-flex items-center gap-2 text-xs text-red-600 font-semibold mt-2 cursor-pointer"><input id="pcfg-clear-token" type="checkbox" class="accent-red-500"> Xóa API Token đã lưu</label>` : ''}
         </div>

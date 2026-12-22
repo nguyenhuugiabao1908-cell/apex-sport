@@ -88,7 +88,7 @@ async function addToCart(pid, {option='',color='',qty=1}={}) {
   if (!requirePerm('cart.use','Giỏ hàng chỉ dành cho khách hàng.')) return false;
   await apiMutation('/cart/items','POST',{pid,option,color,qty});
   updateCartBadge(true); if(state.view==='cart')renderCart();
-  toast('Đã lưu sản phẩm vào giỏ hàng MySQL.','success'); return true;
+  toast('Đã thêm sản phẩm vào giỏ hàng.','success'); return true;
 }
 async function setCartQty(key,qty) {
   const activeEl = document.activeElement;
@@ -272,7 +272,7 @@ async function applyCoupon(code) {
       return { ok: false, msg: error.message };
     }
   }
-  try{await apiMutation('/cart/coupon','PUT',{code:normCode});return{ok:true,msg:'Đã lưu mã giảm giá cho giỏ hàng.'};}
+  try{await apiMutation('/cart/coupon','PUT',{code:normCode});return{ok:true,msg:'Đã áp dụng mã giảm giá cho giỏ hàng.'};}
   catch(error){return{ok:false,msg:error.message};}
 }
 async function removeCoupon(){
@@ -336,7 +336,7 @@ function canCustomerConfirmOrder(o) {
 }
 async function cancelOrder(id) {
   await apiMutation('/orders/' + encodeURIComponent(id) + '/action', 'POST', { action: 'cancel' });
-  toast('Đã hủy đơn và hoàn tồn kho trong MySQL.', 'success');
+  toast('Đã hủy đơn hàng.', 'success');
 }
 function mockQR(text, n = 29) {
   let h = 2166136261;

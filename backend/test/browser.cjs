@@ -264,11 +264,11 @@ module.exports = async function browserTest({ base, directory, adminSeed }) {
     await wait('state.orders.find(o=>o.id===sessionStorage.getItem("__testShipOrderId"))?.status==="Đang giao" && !!document.querySelector("[data-act=shipper-open-pod]")', 'Shipper nhận kiện chuyển sang Đang giao');
     await evaluate(`document.querySelector('[data-act="shipper-open-pod"][data-id="' + sessionStorage.getItem('__testShipOrderId') + '"]').click();`);
     await wait('document.getElementById("modal-pod").classList.contains("open")', 'mở hộp thoại tải ảnh xác nhận giao hàng POD');
-    await evaluate(`document.querySelector('[data-act="pod-demo-photo"]').click();`);
+    await evaluate(`generateDemoPodPhoto();`);
     await wait('Boolean(state.podModal.proofImage)', 'tạo ảnh chụp kiện hàng mẫu');
     await evaluate(`document.getElementById('podForm').requestSubmit();`);
     await wait('!document.getElementById("modal-pod").classList.contains("open") && state.orders.find(o=>o.id===sessionStorage.getItem("__testShipOrderId"))?.shipperDelivered===true', 'lưu ảnh POD và bắt đầu đếm ngược 24h');
-    await evaluate(`document.querySelector('[data-act="order-sim-24h"][data-id="' + sessionStorage.getItem('__testShipOrderId') + '"]').click();`);
+    await evaluate(`(async()=>{await simulateAutoComplete24h(sessionStorage.getItem('__testShipOrderId')); renderCurrent();})()`);
     await wait('state.orders.find(o=>o.id===sessionStorage.getItem("__testShipOrderId"))?.status==="Đã giao"', 'sau 24h tự động chuyển sang Đã giao');
     assert.deepEqual(errors, [], 'Không có lỗi JavaScript chưa xử lý');
     await send('Browser.close').catch(() => {});

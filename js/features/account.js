@@ -221,7 +221,7 @@ function authInnerHTML() {
               <span class="font-mono text-3xl font-black tracking-[.3em] text-orange-300" id="resetCodeShown">${esc(forgot.code)}</span>
               <button type="button" class="auth-demo !py-1.5 !px-3 !text-xs" data-act="forgot-fill"><i class="fa-regular fa-paste"></i> Điền mã</button>
             </div>
-            <div class="mt-2 text-xs text-slate-400"><i class="fa-solid fa-flask mr-1"></i>Bản demo chưa có máy chủ gửi email nên mã hiển thị tại đây. Hệ thống thật sẽ gửi mã qua email.</div>
+            <div class="mt-2 text-xs text-slate-400"><i class="fa-solid fa-flask mr-1"></i>Mã được hiển thị trực tiếp tại đây. Vui lòng không chia sẻ mã này cho người khác.</div>
           </div>`
         + `<form id="resetForm" novalidate data-authform="1" class="space-y-3">
             ${authField({ id: 'rs-code', name: 'code', label: 'Mã xác nhận (6 chữ số)', icon: 'fa-solid fa-key', placeholder: '123456', autocomplete: 'one-time-code', errName: 'code', extra: 'inputmode="numeric" maxlength="6"' })}

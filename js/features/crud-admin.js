@@ -122,7 +122,7 @@ async function deleteCatalogItem(kind, id) {
   const item = catalogData()[kind].find(x => String(x.id) === String(id));
   if (!item) return;
   const noun = isCategory ? 'danh mục' : 'thương hiệu';
-  const ok = await confirmDialog({ title: `Xóa ${noun} này?`, message: `<b>${esc(item.name)}</b> sẽ bị xóa hẳn khỏi database.`, okText: 'Xóa', danger: true, icon: 'fa-trash' });
+  const ok = await confirmDialog({ title: `Xóa ${noun} này?`, message: `<b>${esc(item.name)}</b> sẽ bị xóa hẳn khỏi hệ thống.`, okText: 'Xóa', danger: true, icon: 'fa-trash' });
   if (!ok) return;
   await apiMutation(`/admin/${kind}/${item.id}`, 'DELETE');
   toast(`Đã xóa ${noun}.`, 'success');

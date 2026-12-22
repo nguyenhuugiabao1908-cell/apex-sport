@@ -19,6 +19,9 @@ const PERMISSIONS = {};
 const SHIP_FEE = 30000;
 const FREE_SHIP_FROM = 500000;
 const PAGE_SIZE = 12;
+/* Công cụ chỉ dùng khi trình diễn/kiểm thử (tạo ảnh giao hàng mẫu, tua nhanh 24h/10 phút).
+   Để false khi bán hàng thật; đặt true nếu muốn bật lại. Nút giả lập chuyển tiền QR luôn được giữ. */
+const DEMO_TOOLS = false;
 const ROUTES = ['home', 'shop', 'cart', 'account', 'admin'];
 const STATUSES = [
   'Đang thanh toán',

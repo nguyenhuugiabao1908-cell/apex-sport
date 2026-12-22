@@ -153,7 +153,8 @@ GROUP BY u.id, u.full_name, u.tier_override ORDER BY da_chi_tieu DESC;
 | Phần demo | Dùng để | Khi triển khai thật cần |
 |---|---|---|
 | Giả lập chuyển khoản QR | Chuyển đơn sang đã thanh toán, không cần chuyển tiền | Tắt chức năng; chỉ nhận xác nhận từ SePay hoặc ngân hàng |
-| Giả lập hết hạn 10 phút, qua 24 giờ | Xem ngay việc tự xóa đơn và tự xác nhận đã giao | Tắt chức năng |
+| Giả lập quá 10 phút chưa thanh toán | Xem ngay việc tự xóa đơn chờ thanh toán | Tắt chức năng |
+| Tua qua 24 giờ, tạo ảnh giao hàng mẫu (đang ẩn, bật bằng `DEMO_TOOLS = true` trong `js/core/config.js`) | Xem ngay việc tự xác nhận đã giao; thử giao hàng không cần máy ảnh | Giữ ẩn |
 | Mã quên mật khẩu hiện trên màn hình | Thử đặt lại mật khẩu | Gửi mã qua email hoặc SMS |
 | Số đã bán; số sao của sản phẩm chưa có đánh giá | Giao diện có dữ liệu để sắp xếp, hiển thị | Tính từ đơn hàng và đánh giá thật |
 

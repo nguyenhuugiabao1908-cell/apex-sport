@@ -104,7 +104,7 @@ function orderShippingBannerHTML(o, { showSimButton = false } = {}) {
         ${waitingAuto ? `
           <div class="text-xs text-emerald-700 font-semibold flex flex-wrap items-center gap-2 pt-0.5">
             <span><i class="fa-solid fa-hourglass-half mr-1" aria-hidden="true"></i>Tự động chuyển sang <b>Đã giao</b> vào ${fmtDate(o.autoCompleteAt)} (${esc(remainTxt)}) nếu khách chưa bấm nhận.</span>
-            ${showSimButton && state.features?.passwordReset ? `<button type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] transition" data-act="order-sim-24h" data-id="${esc(o.id)}"><i class="fa-solid fa-forward-fast mr-1" aria-hidden="true"></i>Giả lập qua 24h (Demo)</button>` : ''}
+            ${DEMO_TOOLS && showSimButton && state.features?.passwordReset ? `<button type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] transition" data-act="order-sim-24h" data-id="${esc(o.id)}"><i class="fa-solid fa-forward-fast mr-1" aria-hidden="true"></i>Giả lập qua 24h (Demo)</button>` : ''}
           </div>` : ''}
       </div>
     </div>` : ''}
@@ -373,9 +373,9 @@ function renderShipperPodModal() {
     <div class="mt-4">
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <label class="lbl !mb-0">Ảnh chụp kiện hàng đã giao *</label>
-        <button type="button" class="text-xs font-bold text-emerald-700 hover:underline" data-act="pod-demo-photo">
+        ${DEMO_TOOLS ? `<button type="button" class="text-xs font-bold text-emerald-700 hover:underline" data-act="pod-demo-photo">
           <i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i>Tạo ảnh chụp kiện hàng mẫu (Demo nhanh)
-        </button>
+        </button>` : ''}
       </div>
       <div class="pod-dropzone ${hasImg ? 'has-img' : ''} p-4 text-center">
         ${hasImg ? `
@@ -387,7 +387,7 @@ function renderShipperPodModal() {
           <div class="py-4 text-slate-500">
             <i class="fa-solid fa-cloud-arrow-up text-3xl text-emerald-500" aria-hidden="true"></i>
             <p class="text-sm font-bold text-slate-700 mt-2">Tải ảnh chụp giao hàng thực tế lên hệ thống</p>
-            <p class="text-xs text-slate-400 mt-0.5">Hỗ trợ JPG, PNG, WebP (tối đa 10MB) hoặc bấm "Tạo ảnh chụp kiện hàng mẫu"</p>
+            <p class="text-xs text-slate-400 mt-0.5">Hỗ trợ JPG, PNG, WebP (tối đa 10MB) ${DEMO_TOOLS ? 'hoặc bấm "Tạo ảnh chụp kiện hàng mẫu"' : 'hoặc chụp bằng camera'}</p>
             <button type="button" class="btn-outline mt-3 !py-2 !px-4 !text-xs" data-act="pod-pick-file"><i class="fa-solid fa-camera" aria-hidden="true"></i> Chọn ảnh từ máy / Camera</button>
           </div>
         `}
@@ -513,7 +513,7 @@ async function submitShipperPodForm() {
   state.podModal.note = note;
   if (!state.podModal.proofImage) {
     const err = $('#pod-err');
-    if (err) err.textContent = 'Vui lòng chụp/chọn ảnh kiện hàng hoặc bấm "Tạo ảnh chụp kiện hàng mẫu".';
+    if (err) err.textContent = 'Vui lòng chụp hoặc chọn ảnh kiện hàng đã giao.';
     return;
   }
   await shipperDeliverOrder(id, state.podModal.proofImage, note);

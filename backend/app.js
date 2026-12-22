@@ -155,7 +155,7 @@ function createApp({pool,resetSecret,demoResetCodes=false,uploadDir=path.join(__
     if(['ER_LOCK_DEADLOCK','ER_LOCK_WAIT_TIMEOUT'].includes(error.code)){status=409;msg='Dữ liệu đang được cập nhật. Vui lòng thử lại.';}
     if(error.type==='entity.too.large'){status=413;msg='Dữ liệu ảnh quá lớn. Hãy giảm số ảnh hoặc kích thước ảnh.';}
     if(error instanceof SyntaxError && 'body' in error){status=400;msg='Nội dung JSON không hợp lệ.';}
-    if(status>=500&&!(error instanceof HttpError)){console.error('Backend request failed:',error.code||error.name);msg='Không thể xử lý dữ liệu lúc này. Vui lòng kiểm tra kết nối MySQL và thử lại.';}
+    if(status>=500&&!(error instanceof HttpError)){console.error('Backend request failed:',error.code||error.name);msg='Không thể xử lý dữ liệu lúc này. Vui lòng thử lại sau ít phút.';}
     res.status(status).json({ok:false,msg,field:error.field,expired:error.expired});
   });
   return app;
