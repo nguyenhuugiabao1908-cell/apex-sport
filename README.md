@@ -1,4 +1,65 @@
-# APEX SPORT — Website cửa hàng thể thao tổng hợp
+<div align="center">
+
+<img src="docs/banner.svg" alt="APEX SPORT — Website cửa hàng thể thao tổng hợp" width="100%">
+
+<br>
+
+<img src="https://img.shields.io/badge/Node.js-24-7c3aed?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 24">
+<img src="https://img.shields.io/badge/Express-5-8b5cf6?style=for-the-badge&logo=express&logoColor=white" alt="Express 5">
+<img src="https://img.shields.io/badge/MySQL-8.4-a855f7?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8.4">
+<img src="https://img.shields.io/badge/JavaScript-Vanilla-c084fc?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript">
+<img src="https://img.shields.io/badge/Tailwind-CSS-d946ef?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+
+<br><br>
+
+**[Mở website](#mở-website-trên-máy-này)** &nbsp;·&nbsp; **[Dữ liệu](#dữ-liệu-được-lưu-vào-đâu)** &nbsp;·&nbsp; **[Tài khoản & quyền](#tài-khoản-và-quyền)** &nbsp;·&nbsp; **[Nghiệp vụ](#nghiệp-vụ)** &nbsp;·&nbsp; **[Tra cứu code](#tra-cứu-code-theo-chức-năng)** &nbsp;·&nbsp; **[Kiểm thử](#kiểm-thử)**
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+</div>
+
+## ✨ Điểm nổi bật
+
+| | |
+|---|---|
+| 🛍️ **Mua sắm đầy đủ** | Tìm kiếm gợi ý, lọc theo danh mục/thương hiệu/giá, giỏ hàng, Mua ngay, voucher, thanh toán COD hoặc QR |
+| 🚚 **Quy trình giao hàng** | Đơn hàng đi qua các bước xác nhận → bàn giao vận chuyển → Shipper giao, chụp ảnh xác nhận → khách xác nhận |
+| 🏅 **Hạng khách hàng** | Tự động lên hạng theo số tiền đã chi tiêu, mỗi bậc giảm thêm 5% |
+| 🛡️ **Phân quyền & nhật ký** | Admin, Nhân viên, Shipper, Khách hàng; mọi thao tác thêm/sửa/xóa đều ghi lại dữ liệu trước và sau |
+| 📊 **Quản trị & thống kê** | Biểu đồ doanh số 7 ngày / 1 tháng / 1 năm, trang thống kê, xuất Excel |
+| 🤖 **Trợ lý chat** | Trả lời về cửa hàng ngay trên web; Admin có thể gắn thêm API key miễn phí để trả lời tự nhiên hơn |
+
+## 🖼️ Giao diện
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshots/trang-chu.jpg" alt="Trang chủ" width="100%"><br><sub><b>Trang chủ</b></sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/cua-hang.jpg" alt="Cửa hàng" width="100%"><br><sub><b>Cửa hàng</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/tro-ly-chat.jpg" alt="Trợ lý chat" width="100%"><br><sub><b>Trợ lý chat của cửa hàng</b></sub></td>
+    <td align="center"><img src="docs/screenshots/quan-tri-tong-quan.jpg" alt="Quản trị - Tổng quan" width="100%"><br><sub><b>Quản trị — Tổng quan</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/quan-tri-thong-ke.jpg" alt="Quản trị - Thống kê" width="100%"><br><sub><b>Quản trị — Thống kê</b></sub></td>
+    <td align="center"><img src="docs/screenshots/quan-tri-nguoi-dung.jpg" alt="Quản trị - Người dùng" width="100%"><br><sub><b>Quản trị — Người dùng & hạng</b></sub></td>
+  </tr>
+</table>
+
+<sub>Ảnh chụp từ dữ liệu mẫu trên cơ sở dữ liệu tạm, không chứa thông tin khách hàng thật.</sub>
+
+## 🧩 Công nghệ
+
+| Lớp | Công nghệ |
+|---|---|
+| Giao diện | HTML, JavaScript thuần, Tailwind CSS |
+| Backend | Node.js 24, Express 5 (API REST, phân quyền theo vai trò) |
+| Cơ sở dữ liệu | MySQL 8.4 — 23 bảng, 2 view, ràng buộc khóa ngoại |
+| Kiểm thử | `node:test` trên MySQL tạm + trình duyệt Chrome không giao diện |
+
+<div align="center"><img src="docs/divider.svg" alt="" width="100%"></div>
+
+## 📖 Giới thiệu
 
 Website đã sử dụng **backend Node.js/Express và MySQL**. Thao tác tạo/sửa/xóa gửi qua API và lưu vào database `apex_sport`, thay cho localStorage.
 
